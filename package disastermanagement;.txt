@@ -1,0 +1,226 @@
+package disastermanagement;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Scanner;
+
+public class DisasterManagementSystem {
+private static List<Incident> incidents = new ArrayList<>();
+private static List<Resource> resources = new ArrayList<>();
+
+public static void main(String[] args) {
+Scannerscanner = new Scanner(System.in);
+int roleChoice = 0;
+
+while (roleChoice != 3) {
+System.out.println("\n=== Disaster Management System ===");
+System.out.println("1. Admin");
+System.out.println("2. Responder");
+System.out.println("3. Exit");
+System.out.print("Choose your role (1-3): ");
+
+if (scanner.hasNextInt()) {
+roleChoice = scanner.nextInt();
+scanner.nextLine(); // Consume newline character
+
+switch (roleChoice) {
+case 1:
+adminMenu(scanner);
+break;
+case 2:
+responderMenu(scanner);
+break;
+case 3:
+System.out.println("Exiting the system...");
+
+break;
+default:
+System.out.println("Invalid option. Please choose a number between 1 and 3.");
+}
+} else {
+System.out.println("Invalid input. Please enter a valid option.");
+scanner.next(); // Consume invalid input
+}
+}
+scanner.close();
+}
+
+private static void adminMenu(Scanner scanner) {
+int adminChoice = 0;
+
+while (adminChoice != 3) {
+System.out.println("\n=== Admin Menu ===");
+System.out.println("1. View Incidents");
+System.out.println("2. View Resources");
+System.out.println("3. Logout");
+System.out.print("Choose an option (1-3): ");
+
+if (scanner.hasNextInt()) {
+adminChoice = scanner.nextInt();
+scanner.nextLine(); // Consume newline character
+
+switch (adminChoice) {
+case 1:
+viewIncidents();
+break;
+case 2:
+viewResources();
+break;
+case 3:
+System.out.println("Logging out...");
+break;
+
+default:
+System.out.println("Invalid option. Please choose a number between 1 and 3.");
+}
+} else {
+System.out.println("Invalid input. Please enter a valid option.");
+scanner.next(); // Consume invalid input
+}
+}
+}
+
+private static void responderMenu(Scanner scanner) {
+int responderChoice = 0;
+while (responderChoice != 3) {
+System.out.println("\n=== Responder Menu ===");
+System.out.println("1. Report an Incident");
+System.out.println("2. Add a Resource");
+System.out.println("3. Logout");
+System.out.print("Choose an option (1-3): ");
+
+if (scanner.hasNextInt()) {
+responderChoice = scanner.nextInt();
+scanner.nextLine(); // Consume newline character
+
+switch (responderChoice) {
+case 1:
+reportIncident(scanner);
+break;
+case 2:
+addResource(scanner);
+break;
+case 3:
+System.out.println("Logging out...");
+break;
+default:
+System.out.println("Invalid option. Please choose a number between 1 and 3.");
+
+}
+} else {
+System.out.println("Invalid input. Please enter a valid option.");
+scanner.next(); // Consume invalid input
+}
+}
+}
+
+private static void reportIncident(Scanner scanner) {
+System.out.print("Enter Incident Type (e.g., Flood, Earthquake): ");
+String type = scanner.nextLine();
+System.out.print("Enter Incident Location: ");
+String location = scanner.nextLine();
+
+System.out.print("Enter Incident Severity (Low, Medium, High): ");
+String severity = scanner.nextLine();
+
+if (!type.isEmpty() && !location.isEmpty() && !severity.isEmpty()) {
+Incident incident = new Incident(type, location, severity);
+incidents.add(incident);
+System.out.println("Incident reported successfully!");
+} else {
+System.out.println("Invalid input. Please provide valid details for the incident.");
+}
+}
+
+private static void viewIncidents() {
+System.out.println("\n=== Reported Incidents ===");
+if (incidents.isEmpty()) {
+System.out.println("No incidents reported.");
+} else {
+for (Incident incident : incidents) {
+System.out.println(incident);
+}
+}
+
+}
+
+private static void addResource(Scanner scanner) {
+System.out.print("Enter Resource Name: ");
+String name = scanner.nextLine();
+
+System.out.print("Enter Resource Type (e.g., Medical, Food): ");
+String type = scanner.nextLine();
+System.out.print("Enter Resource Quantity: ");
+if (scanner.hasNextInt()) {
+int quantity = scanner.nextInt();
+scanner.nextLine(); // Consume newline
+
+if (!name.isEmpty() && !type.isEmpty() && quantity > 0) {
+Resource resource = new Resource(name, type, quantity);
+resources.add(resource);
+System.out.println("Resource added successfully!");
+} else {
+System.out.println("Invalid input. Please provide valid details for the resource.");
+}
+} else {
+System.out.println("Invalid input. Please enter a valid quantity.");
+scanner.next(); // Consume invalid input
+}
+}
+
+private static void viewResources() {
+System.out.println("\n=== Available Resources ===");
+if (resources.isEmpty()) {
+System.out.println("No resources available.");
+} else {
+for (Resource resource : resources) {
+System.out.println(resource);
+}
+}
+
+}
+}
+
+class Incident {
+private String type;
+private String location;
+private String severity;
+
+public Incident(String type, String location, String severity) {
+this.type = type;
+this.location = location;
+this.severity = severity;
+}
+
+@Override
+public String toString() {
+return "Incident{" +
+"Type='" + type + '\'' +
+", Location='" + location + '\'' +
+", Severity='" + severity + '\'' +
+'}';
+}
+}
+
+class Resource {
+private String name;
+private String type;
+private int quantity;
+
+public Resource(String name, String type, int quantity) {
+this.name = name;
+this.type = type;
+this.quantity = quantity;
+}
+
+@Override
+
+public String toString() {
+
+return "Resource{" +
+"Name='" + name + '\'' +
+", Type='" + type + '\'' +
+", Quantity=" + quantity +
+'}';
+}
+}
